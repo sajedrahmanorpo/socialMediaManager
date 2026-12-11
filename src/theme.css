@@ -1,0 +1,234 @@
+@import "tailwindcss";
+/* Safe-area helpers (mobile notch / gesture bar). */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #faf3ea;
+  --surface: #fffdf8;
+  --surface-2: #fdf6ec;
+  --text: #2b1d12;
+  --dim: #7a6a5c;
+  --border: #ead9c2;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --on-accent: #fff7ed;
+  --peach: #f6dec8;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #1d140d;
+  --surface: #2a1e14;
+  --surface-2: #33251a;
+  --text: #f7ead9;
+  --dim: #c2ab93;
+  --border: #4a3826;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --on-accent: #fff7ed;
+  --peach: #4a2f1a;
+}
+
+/*
+ * Two-font pair from the reference picture, used everywhere:
+ * Latin/English glyphs come from Plus Jakarta Sans; Bengali glyphs have no
+ * Jakarta coverage, so they automatically fall through to Hind Siliguri.
+ * Loaded in index.html (only the used weights, font-display: swap).
+ */
+body {
+  font-family:
+    "Plus Jakarta Sans", "Hind Siliguri", "Noto Sans Bengali", system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+  font-weight: 500;
+  /* Generous line-height so Bangla matra/conjuncts never clip. */
+  line-height: 1.55;
+  background: var(--bg);
+  color: var(--text);
+}
+
+@layer base {
+  /* Form controls and buttons must not fall back to a system font. */
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+  /* Tight, bold headings like the reference wordmark; line-height stays
+     roomy enough for Bangla titles (Hind Siliguri Bold). */
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
+    line-height: 1.45;
+  }
+  /* h3s are usually video titles, often Bangla: no negative tracking
+     (it can break the matra), just roomy line-height. */
+  h3 {
+    line-height: 1.5;
+  }
+  button,
+  [role="button"],
+  select,
+  summary,
+  input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+@media (max-width: 640px) {
+  .card {
+    padding: 14px;
+  }
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 14px;
+  border-radius: 10px;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 14px;
+  border-radius: 10px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.btn-ghost:hover {
+  background: var(--surface-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 13px;
+  border-radius: 10px;
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  white-space: nowrap;
+}
+.chip-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.input {
+  width: 100%;
+  font-weight: 500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+}
+.input:focus {
+  border-color: var(--accent);
+}
+.input::placeholder {
+  color: var(--dim);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+.nav-item:hover {
+  background: var(--surface-2);
+}
+.nav-item-active {
+  background: var(--peach);
+}
+
+.spin {
+  animation: studio-spin 0.8s linear infinite;
+}
+@keyframes studio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
