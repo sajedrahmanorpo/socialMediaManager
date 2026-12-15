@@ -1,4 +1,15 @@
-# Sajed's Studio — Multi-Platform Creator Hub
+<p align="center">
+  <img src="assets/logo.svg" alt="Sajed's Studio" width="160">
+</p>
+
+<h1 align="center">Sajed's Studio</h1>
+
+<p align="center">
+  <b>Multi-platform creator hub demo in React + TypeScript</b><br>
+  Facebook · Instagram · YouTube Shorts · TikTok
+</p>
+
+---
 
 A social media manager dashboard for publishing and scheduling short videos
 (Reels & Shorts) across **Facebook, Instagram, YouTube Shorts and TikTok**
