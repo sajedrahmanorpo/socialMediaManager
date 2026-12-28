@@ -9,6 +9,22 @@
   Facebook · Instagram · YouTube Shorts · TikTok
 </p>
 
+<p align="center">
+  English
+</p>
+
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-61DAFB">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6">
+</p>
+
+<p align="center">
+  <a href="https://github.com/sajedrahmanorpo/socialMediaManager/archive/refs/heads/main.zip">
+    <img alt="Download ZIP" src="https://img.shields.io/badge/Download%20ZIP-e4573d?style=for-the-badge">
+  </a>
+</p>
+
+
 ---
 
 A social media manager dashboard for publishing and scheduling short videos
@@ -79,7 +95,7 @@ above._
 Prerequisites: [Node.js](https://nodejs.org) 18+ and npm.
 
 ```bash
-# install dependencies
+<h1 align="center">install dependencies</h1>
 npm install
 
 # start the dev server
