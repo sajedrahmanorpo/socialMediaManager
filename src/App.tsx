@@ -3639,6 +3639,9 @@ export function App() {
           {pageProps && page === "best-time" && <BestTime {...pageProps} />}
           {pageProps && page === "logs" && <Logs {...pageProps} />}
           {pageProps && page === "accounts" && <Accounts {...pageProps} />}
+          <footer className="pt-8 pb-2 text-center text-xs font-semibold text-[var(--dim)]">
+            Made by Sajed Rahman
+          </footer>
         </div>
       </main>
 

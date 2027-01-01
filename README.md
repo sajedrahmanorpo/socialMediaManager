@@ -141,3 +141,5 @@ Posts and Analytics. Nothing leaves your browser.
 ## License
 
 [MIT](LICENSE) © Sajed Rahman
+
+Made by Sajed Rahman
